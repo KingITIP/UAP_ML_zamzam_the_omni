@@ -16,8 +16,8 @@ export function Header({ status, ready, onAbout }: Props) {
   const detail = status === 'connected'
     ? (ready ? 'Kedua model siap' : 'Ada artefak model yang hilang')
     : status === 'loading'
-      ? 'Memeriksa backend lokal'
-      : 'Jalankan backend FastAPI'
+      ? 'Memeriksa server'
+      : 'Server sedang bangun; tunggu sekitar satu menit'
 
   return (
     <header className="topbar">
@@ -35,8 +35,8 @@ export function Header({ status, ready, onAbout }: Props) {
               <span>{detail}</span>
             </div>
           </div>
-          <span className="local-badge" title="Inferensi berjalan pada komputer ini">
-            <ShieldCheck size={15} /> LOCAL ONLY
+          <span className="local-badge" title="Foto dikirim ke server backend untuk inferensi">
+            <ShieldCheck size={15} /> SERVER INFERENCE
           </span>
           <button type="button" className="btn-ghost" onClick={onAbout}>
             <Info size={16} /> Tentang

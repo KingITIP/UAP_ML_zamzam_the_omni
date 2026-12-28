@@ -1,15 +1,15 @@
 # Face Image Model Lab (UAP)
 
-Dashboard edukasi lokal untuk menjalankan dan membandingkan dua model klasifikasi citra wajah hasil training UAP:
+Dashboard edukasi online untuk menjalankan dan membandingkan dua model klasifikasi citra wajah hasil training UAP:
 **CNN / ResNet-50** (`UAP\models\CNN\resnet_bundle\resnet.onnx`) dan **ViT-Small/16** (`UAP\models\VIT\vit_bundle\vit.onnx`) dengan ONNX Runtime CPU.
 
-> Seluruh inferensi berjalan lokal di komputer Anda. Aplikasi tidak menyimpan gambar secara permanen atau mengirimkannya ke layanan eksternal; parser upload dapat menggunakan file temporer sistem. Skor adalah keluaran model untuk satu foto, **bukan** akurasi, identitas, ras, genetika, atau asal-usul seseorang. Lihat `UAP\plan\plan_dashboard.md` dan `UAP\plan\plan.md`.
+> Foto dikirim ke server backend melalui internet untuk diproses oleh ONNX Runtime CPU. Aplikasi tidak menyimpan gambar secara permanen atau mengirimkannya ke layanan pihak ketiga. Skor adalah keluaran model untuk satu foto, **bukan** akurasi, identitas, ras, genetika, atau asal-usul seseorang. Lihat `UAP\plan\plan_dashboard.md` dan `UAP\plan\plan.md`.
 
 ## Struktur
 
 ```
 UAP\FE\
-├── backend\           FastAPI + ONNX Runtime CPU (Python 3.11 venv)
+├── backend\           FastAPI + ONNX Runtime CPU (Python 3.13)
 │   ├── app\           config, registry, metrics, main
 │   ├── scripts\       verify_artifacts.py
 │   ├── tests\         test_api.py (7 tes)
@@ -62,6 +62,31 @@ npm run typecheck
 | POST | `/api/predict/compare` | Bandingkan ResNet & ViT pada satu gambar |
 
 Batas: maks. 20 file/permintaan, 10 MiB/file, 100 MiB total; JPG/JPEG/PNG/WEBP/BMP.
+
+## Deployment
+
+URL deployment akan dicatat di sini setelah layanan gratis aktif:
+
+- Backend Render: `Belum dideploy`
+- Frontend Cloudflare Pages: `Belum dideploy`
+
+Konfigurasi backend Render:
+
+- Root directory: dikosongkan
+- Build: `pip install -r FE/backend/requirements.txt`
+- Start: `uvicorn app.main:app --app-dir FE/backend --host 0.0.0.0 --port $PORT`
+- Environment: `PYTHON_VERSION=3.13.5`
+- Health check: `/api/health`
+
+Konfigurasi frontend Cloudflare Pages:
+
+- Root directory: `FE/frontend`
+- Build: `npm run build`
+- Output: `dist`
+- Environment: `VITE_API_BASE=<URL backend Render tanpa / di akhir>`
+- Backend Render: `UAP_CORS_ORIGINS=<URL Cloudflare Pages tanpa / di akhir>`
+
+Layanan paket gratis dapat mengalami cold start sekitar satu menit dan membatasi jam runtime atau bandwidth sesuai kebijakan penyedia. Aplikasi menampilkan status tunggu dan mencoba backend ulang otomatis.
 
 ## Catatan metrik
 

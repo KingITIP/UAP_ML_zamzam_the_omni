@@ -31,7 +31,7 @@ export function CameraCapture({ onCapture, disabled }: Props) {
   async function startCamera() {
     setError(null)
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError('Kamera tidak tersedia pada browser ini atau halaman bukan secure context (gunakan localhost/127.0.0.1).')
+      setError('Kamera tidak tersedia pada browser ini atau halaman perlu dibuka melalui HTTPS.')
       return
     }
     setStarting(true)

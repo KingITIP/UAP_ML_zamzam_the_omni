@@ -286,7 +286,7 @@ export function AdvancedPanel({ metrics, models }: Props) {
               <Info size={18} />
               <div>
                 <h3>Privasi</h3>
-                <p>Gambar hanya diproses di memori backend lokal dan dikirim ke frontend untuk pratinjau; tidak ada upload ke cloud, tidak ada penyimpanan permanen, dan tidak ada pencocokan identitas.</p>
+                <p>Foto dikirim ke server backend melalui internet untuk diproses di memori dan dikirim kembali ke frontend untuk pratinjau. Tidak ada penyimpanan permanen atau pencocokan identitas oleh aplikasi.</p>
               </div>
             </div>
           </div>

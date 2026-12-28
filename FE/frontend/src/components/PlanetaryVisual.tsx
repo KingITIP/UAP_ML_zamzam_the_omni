@@ -47,7 +47,7 @@ export function PlanetaryVisual() {
       <span className="planet-star star-three" />
       <span className="planet-star star-four" />
       <span className="visual-coordinate">RESNET · VIT · FAIRFACE</span>
-      <span className="visual-label visual-label-bottom">LOCAL INFERENCE ORBIT</span>
+      <span className="visual-label visual-label-bottom">ONLINE INFERENCE ORBIT</span>
     </div>
   )
 }
