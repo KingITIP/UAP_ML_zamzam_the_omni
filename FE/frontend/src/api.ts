@@ -15,7 +15,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch(API_BASE + path, init)
   } catch {
     throw new Error(
-      'Server sedang bangun atau belum terhubung. Tunggu sekitar satu menit; aplikasi akan mencoba kembali.',
+      'Backend lokal tidak terhubung di ' + API_BASE + '. Jalankan FastAPI (uvicorn) terlebih dahulu.',
     )
   }
   if (!response.ok) {

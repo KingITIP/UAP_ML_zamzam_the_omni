@@ -37,9 +37,8 @@ export function AboutDialog({ open, onClose }: Props) {
           <div className="callout success">
             <ShieldCheck size={17} />
             <p>
-              Foto yang dipilih dikirim melalui jaringan ke server FastAPI dan diproses di server
-              dengan ONNX Runtime CPU. Gambar diproses di memori untuk prediksi dan tidak disimpan
-              permanen oleh aplikasi atau dikirim ke layanan pihak ketiga.
+              Seluruh pemrosesan berjalan lokal: browser ↔ FastAPI ↔ ONNX Runtime CPU. Tidak ada pemanggilan
+              Colab, Drive, Hugging Face, atau layanan eksternal. Gambar tidak disimpan permanen.
             </p>
           </div>
           <h3>Batasan penting</h3>
@@ -49,7 +48,7 @@ export function AboutDialog({ open, onClose }: Props) {
             <li>Performa dapat berbeda pada foto di luar distribusi dataset; terdapat perbedaan akurasi antar subgroup dan penurunan pada grayscale.</li>
             <li>Gunakan hanya untuk pembelajaran dan diskusi metodologis, bukan keputusan otomatis tentang individu.</li>
           </ul>
-          <h3>Sumber artefak</h3>
+          <h3>Sumber lokal</h3>
           <p className="small muted">
             Rencana implementasi: <code>UAP\plan\plan_dashboard.md</code> · Notebook training:
             <code> UAP\models\CNN.ipynb</code> dan <code>UAP\models\VIT.ipynb</code> ·

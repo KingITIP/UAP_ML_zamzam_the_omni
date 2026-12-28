@@ -98,7 +98,7 @@ export function InputPanel({
       <div className="section-head">
         <div>
           <h2 id="input-title">Uji gambar</h2>
-          <p className="muted">Foto dikirim ke server untuk diproses dan tidak disimpan permanen oleh aplikasi.</p>
+          <p className="muted">Diproses di backend lokal dan tidak disimpan permanen oleh aplikasi.</p>
         </div>
         <div className="tabs" role="tablist" aria-label="Sumber gambar">
           <button type="button" role="tab" aria-selected={tab === 'upload'}
@@ -209,7 +209,7 @@ export function InputPanel({
           {busy && progress && (
             <span className="progress-text"><Loader2 size={15} className="spin" /> Memproses {progress.done}/{progress.total}…</span>
           )}
-          {!online && <span className="muted small">Server sedang bangun, tunggu sekitar satu menit. Coba ulang otomatis setiap 10 detik.</span>}
+          {!online && <span className="muted small">Backend lokal belum terhubung.</span>}
           {online && !ready && <span className="muted small">Sebagian artefak model belum tersedia; cek health backend.</span>}
         </div>
       </div>

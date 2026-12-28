@@ -10,7 +10,7 @@ from .registry import ArtifactError, registry
 app = FastAPI(
     title="UAP Face Image Model Lab API",
     version="1.0.0",
-    description="Backend inferensi online untuk membandingkan ResNet-50 dan ViT-Small dengan ONNX Runtime CPU.",
+    description="Backend inferensi lokal untuk membandingkan ResNet-50 dan ViT-Small dengan ONNX Runtime CPU.",
 )
 
 app.add_middleware(
@@ -72,7 +72,7 @@ def health():
     return {
         "status": "ok",
         "ready": ready,
-        "backend": "online",
+        "backend": "local",
         "runtime": "onnxruntime CPU",
         "models": state["models"],
         "limits": {

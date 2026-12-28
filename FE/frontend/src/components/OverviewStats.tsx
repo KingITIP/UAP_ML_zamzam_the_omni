@@ -66,7 +66,7 @@ export function OverviewStats({ models, metrics }: Props) {
       <p className="overview-note">
         {gap !== null
           ? `Pada test set ini, ViT unggul ${Math.abs(gap).toFixed(1)} poin persentase atas ResNet dalam accuracy warna (${pct(vit!.warna.accuracy)} vs ${pct(resnet!.warna.accuracy)}). Kedua model memakai split, seed, dan 5 kelas yang sama; selisih pada 750 gambar perlu dibaca dengan kehati-hatian.`
-          : 'Memuat ringkasan metrik dari bundle model…'}
+          : 'Memuat ringkasan metrik dari artefak lokal…'}
       </p>
       <MetricsVisualization
         rows={[

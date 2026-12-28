@@ -289,7 +289,7 @@ export default function App() {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-caption">SERVER RUNTIME</div>
+          <div className="sidebar-caption">LOCAL RUNTIME</div>
           <div className="runtime-card">
             <span className={'status-dot ' + (connStatus === 'connected' && ready ? 'is-online' : '')} />
             <div>
@@ -305,11 +305,11 @@ export default function App() {
         <main className="main-content">
           <section className="hero-panel" id="overview">
             <div className="hero-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> UAP · ONLINE INFERENCE STATION</div>
+              <div className="eyebrow"><span className="eyebrow-line" /> UAP · LOCAL INFERENCE STATION</div>
               <h1>Jelajahi<br />ruang <span>inferensi.</span></h1>
               <p>
                 Bandingkan CNN ResNet-50 dan Vision Transformer pada citra yang sama.
-                Foto dikirim ke server untuk diproses; skor adalah keluaran edukatif, bukan penilaian identitas seseorang.
+                Model berjalan lokal; skor adalah keluaran edukatif, bukan penilaian identitas seseorang.
               </p>
               <button className="primary-button" type="button" onClick={() => navigateToSection('inference')}>
                 Buka ruang uji <span aria-hidden="true">↗</span>
@@ -319,7 +319,7 @@ export default function App() {
             <PlanetaryVisual />
             <div className="hero-status">
               <span className={'status-dot ' + (connStatus === 'connected' && ready ? 'is-online' : '')} />
-              <span>{connStatus === 'connected' && ready ? 'SERVER INFERENCE READY' : connStatus === 'offline' ? 'SERVER BANGUN · TUNGGU ±1 MENIT' : 'MEMERIKSA MODEL'}</span>
+              <span>{connStatus === 'connected' && ready ? 'LOCAL INFERENCE READY' : connStatus === 'offline' ? 'API MENUNGGU DIJALANKAN' : 'MEMERIKSA MODEL'}</span>
             </div>
           </section>
 
@@ -361,7 +361,7 @@ export default function App() {
           <ModelDiscussion metrics={metrics} />
         </main>
         <footer className="footer">
-          <span>ORBIT / UAP — ONLINE INFERENCE WORKSPACE</span>
+          <span>ORBIT / UAP — LOCAL INFERENCE WORKSPACE</span>
           <span>FAIRFACE · RESNET-50 · VIT-SMALL/16</span>
         </footer>
       </div>

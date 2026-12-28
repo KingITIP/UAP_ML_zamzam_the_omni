@@ -47,14 +47,14 @@ function ComparisonCards({ resnet, vit }: {
         `Akurasi warna ${pct(resnet.warna.accuracy)} dan macro F1 ${pct(resnet.warna.macro_f1)} pada test set.`,
         `Ukuran ONNX ${mb(resnet.onnx_mb)} dengan ${resnet.params.toLocaleString('id-ID')} parameter.`,
       ]
-    : ['Metrik belum tersedia dari bundle model.']
+    : ['Metrik belum tersedia dari artefak lokal.']
   const vitBars = vit
     ? [
         `Akurasi warna ${pct(vit.warna.accuracy)} dan macro F1 ${pct(vit.warna.macro_f1)} pada test set.`,
         `Akurasi grayscale ${pct(vit.grayscale.accuracy)} pada test set.`,
         `Ukuran ONNX ${mb(vit.onnx_mb)} dengan ${vit.params.toLocaleString('id-ID')} parameter.`,
       ]
-    : ['Metrik belum tersedia dari bundle model.']
+    : ['Metrik belum tersedia dari artefak lokal.']
 
   return (
     <div className="model-tradeoff-grid">

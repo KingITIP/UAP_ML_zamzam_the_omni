@@ -73,7 +73,7 @@ def build_metrics(model_id: str):
         "history": read_history(bundle / "history.csv"),
         "assets": assets,
         "source_note": "Metrik berasal dari evaluasi test set 750 gambar di notebook training (statis), bukan dari input pengguna dashboard.",
-        "latency_note": "latency_cpu_ms adalah benchmark pada environment Colab notebook; latency runtime server dapat berbeda pada Render.",
+        "latency_note": "latency_cpu_ms adalah benchmark pada environment Colab notebook; ukur ulang pada komputer lokal untuk latency runtime.",
     }
 
 
