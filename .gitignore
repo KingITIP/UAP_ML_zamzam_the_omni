@@ -1,0 +1,30 @@
+﻿# env / secrets
+.env
+.env.*
+!.env.example
+
+# local-only (do not push)
+plan/
+judul.md
+
+# dependencies / builds / caches
+node_modules/
+.npm-cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# large model bundles (exceed GitHub 100MB limit)
+models/**/*.zip
+
+tsconfig.tsbuildinfo
+*.tsbuildinfo

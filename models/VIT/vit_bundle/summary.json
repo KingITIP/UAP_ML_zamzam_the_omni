@@ -1,0 +1,20 @@
+{
+  "model": "vit",
+  "best_val_f1": 0.755727172383773,
+  "train_minutes": 6.11,
+  "warna": {
+    "accuracy": 0.7373333333333333,
+    "macro_f1": 0.7370867662959574,
+    "acc_male": 0.6986666666666667,
+    "acc_female": 0.776
+  },
+  "grayscale": {
+    "accuracy": 0.6453333333333333,
+    "macro_f1": 0.6424970260669047,
+    "acc_male": 0.6026666666666667,
+    "acc_female": 0.688
+  },
+  "onnx_mb": 86.769,
+  "latency_cpu_ms": 91.409,
+  "params": 21667589
+}

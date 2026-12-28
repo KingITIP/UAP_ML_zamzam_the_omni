@@ -1,0 +1,11 @@
+                 precision    recall  f1-score   support
+
+     east_asian      0.481     0.493     0.487       150
+southeast_asian      0.410     0.320     0.360       150
+          white      0.571     0.640     0.604       150
+          black      0.512     0.573     0.541       150
+         indian      0.448     0.427     0.437       150
+
+       accuracy                          0.491       750
+      macro avg      0.484     0.491     0.486       750
+   weighted avg      0.484     0.491     0.486       750
